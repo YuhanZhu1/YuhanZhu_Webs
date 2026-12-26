@@ -70,3 +70,4 @@ footer p { margin: 0; }
 .education-list summary { cursor: pointer; }
 .education-list details p { padding-top: 10px; max-width: 740px; }
 @media(max-width: 600px) { .education-list article { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 900px) { .nav-menu { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; } .intro-links a, .details-toggle { display: inline-flex; align-items: center; min-height: 44px; } .education-list summary { box-sizing: border-box; min-height: 44px; padding-block: 11px; } }
