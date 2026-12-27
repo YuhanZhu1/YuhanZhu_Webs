@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://yuhanzhu-webs.onrender.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Decision Notes · Help me make a decision</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="locales.js"></script>
+<script defer src="format.js"></script>
+<script defer src="endpoint.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<strong><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="12" fill="#125953"/><path d="M20 32V22L10 12M20 22L30 12M10 19V12H17M23 12H30V19" fill="none" stroke="#ffdf96" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="brand">Decision Notes</span></strong>
+<div class="language-picker">
+<label for="locale" id="language">Language</label>
+<select id="locale" aria-describedby="switchNote" autocomplete="off">
+<option lang="en" value="en">English</option>
+<option lang="zh-CN" value="zh-CN">简体中文</option>
+<option lang="ko" value="ko">한국어</option>
+</select>
+<label for="output" id="outputLabel">AI replies</label>
+<select id="output" aria-describedby="switchNote" autocomplete="off">
+<option id="auto" value="auto">Auto</option>
+<option lang="en" value="en">English</option>
+<option lang="zh-CN" value="zh-CN">简体中文</option>
+<option lang="ko" value="ko">한국어</option>
+</select>
+</div>
+<span id="memory">Clears on reload</span><button hidden id="reset">Start over</button>
+</header>
+<p id="switchNote"></p>
+<main>
+<noscript>Enable JavaScript to build a decision board. <span lang="zh-CN">请启用 JavaScript 以使用决策看板。</span> <span lang="ko">결정 보드를 사용하려면 JavaScript를 켜세요.</span></noscript>
+<div id="demo" hidden>Practice mode · Scripted example, no OpenAI calls</div>
+<div id="layout">
+<section id="guide">
+<form id="form" autocomplete="off">
+<div id="intro">
+<h1><span id="title">Help me make </span><em id="emphasis">a decision.</em></h1>
+<p id="introText">Start with what’s on your mind. We’ll sort through the tradeoffs one question at a time. The choice stays yours.</p>
+</div>
+<div id="asking" hidden>
+<div class="row"><div class="tag" id="progress"></div><a id="jump" href="#heading">Jump to board ↓</a></div>
+<h2 id="question" tabindex="-1"></h2>
+</div>
+<div id="structured" hidden>
+<div id="quick" role="group" aria-labelledby="question"></div>
+<div id="scale" hidden>
+<label id="degree" for="desire"></label>
+<input type="range" id="desire" min="0" max="5" step="1" value="0" aria-describedby="ends">
+<div class="row" id="ends"><span id="low"></span><span id="high"></span></div>
+<div class="row"><output for="desire" id="chosen"></output><button type="button" class="primary" id="useScale"></button></div>
+</div>
+<button type="button" id="other" aria-controls="compose" aria-expanded="false"></button>
+</div>
+<div id="compose">
+<label for="entry" id="label">What are you deciding?</label>
+<textarea id="entry" maxlength="1200" rows="4" required placeholder="I’m trying to decide whether to…" aria-describedby="privacy"></textarea>
+<div class="row"><small id="count">0 / 1200</small><button class="primary" id="send">Build my board →</button></div>
+</div>
+<p id="privacy">Your input, answers and edits go to this server and OpenAI when you submit. Leave out names and sensitive details. This app keeps no history. Reloading clears your board.</p>
+<div id="actions" hidden>
+<button type="button" id="unsure">I’m unsure</button>
+<button type="button" id="skip">Skip</button>
+<button type="button" id="view">View analysis</button>
+</div>
+</form>
+<div id="review" hidden>
+<div class="tag" id="analysis">Your analysis</div>
+<h2 tabindex="-1" id="reviewTitle">What could tip the balance?</h2>
+<p id="reviewText">Check the assumptions against what you know. Try the next step before committing.</p>
+<button class="primary" id="resume">Continue questions</button>
+</div>
+<p role="status" id="status"></p>
+<div id="failure" hidden><p role="alert" id="error"></p><button id="retry">Retry</button></div>
+<div id="examples">
+<div class="tag" id="exampleTitle">Try an example</div>
+<button id="job">Should I take a new job or stay where I am?</button>
+<button id="move">Is it worth moving closer to work?</button>
+<button id="laptop">Should I repair my laptop or replace it?</button>
+<button id="weekend">How should I split my weekends between friends and a personal project?</button>
+</div>
+</section>
+<section id="board" hidden aria-labelledby="heading">
+<h2 id="heading" tabindex="-1">Decision board</h2>
+<p id="boardText">AI draft based on what you shared. Verify important details. Edited fields stay fixed until you unlock them.</p>
+<section id="overview" hidden aria-labelledby="compareTitle"><h3 id="compareTitle"></h3><div id="cards"></div></section>
+<div id="fields"></div>
+<button id="refresh">Update analysis with edits</button>
+<small id="hint">Sends your current board and answers to the server and OpenAI.</small>
+</section>
+</div>
+</main>
+<dialog id="editor" aria-labelledby="editLabel">
+<form method="dialog" id="editForm" autocomplete="off">
+<label for="change" id="editLabel"></label>
+<textarea id="change" rows="7" maxlength="600" autofocus></textarea>
+<p id="editNote">Up to 600 characters. Saved edits stay in this tab until your next submission sends them to the server and OpenAI.</p>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save edit</button></div>
+</form>
+</dialog>
+</body>
+</html>

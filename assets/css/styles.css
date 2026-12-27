@@ -27,9 +27,15 @@ p { margin-bottom: 18px; }
 .intro-links a { color: var(--ink); }
 img { max-width: 100%; height: auto; }
 .portrait { display: block; width: 240px; height: 300px; object-fit: cover; background: #eee; }
-.explore-links { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); margin-bottom: 65px; }
+.explore-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-bottom: 65px; }
 .explore-links > a { position: relative; display: block; padding: 28px 24px 28px 0; text-decoration: none; }
 .explore-links > a + a { padding-left: 24px; border-left: 1px solid var(--line); }
+.explore-links > a > .eyebrow { display: block; padding-right: 15px; }
+@media (min-width: 601px) and (max-width: 1000px) {
+  .explore-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explore-links > a:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .explore-links > a:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 .explore-links h2 { font-size: 22px; margin: 10px 0; }
 .explore-links p { color: var(--muted); font-size: 13px; margin: 0; max-width: 230px; }
 .explore-links > a > span:last-child { position: absolute; top: 28px; right: 16px; font-size: 18px; }

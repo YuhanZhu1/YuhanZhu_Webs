@@ -1,12 +1,13 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
 const OpenAI = require('openai');
 const { prepare, validateReplies, completeReplies, schemaFor } = require('./chat');
 
 function createApp(client) {
   const app = express();
   app.disable('x-powered-by');
+  // Decision Notes has a narrower origin policy, including preflight.
+  require('./decision-api')(app, client);
   const origins = new Set(['https://yuhanzhu.com', 'https://www.yuhanzhu.com', ...(process.env.ALLOWED_ORIGINS || '').split(',').filter(Boolean)]);
   app.use(cors({ origin(origin, callback) { callback(null, !origin || origins.has(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)); }, methods: ['GET', 'POST'] }));
   app.use(express.json({ limit: '64kb' }));
@@ -88,6 +89,7 @@ function createApp(client) {
   return app;
 }
 if (require.main === module) {
+  require('dotenv').config();
   const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY, maxRetries: 0, timeout: 90000 });
   createApp(client).listen(process.env.PORT || 3000, () => console.log('FaithTalk API v2 ready'));
 }
