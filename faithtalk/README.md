@@ -34,7 +34,7 @@ For the existing Render web service:
 - Root directory: `faithtalk/server`
 - Build command: `npm ci`
 - Start command: `npm start`
-- Environment: `OPENAI_API_KEY` (required); `OPENAI_MODEL=gpt-5-nano` (optional, default)
+- Environment: `OPENAI_API_KEY` (required); `OPENAI_MODEL=gpt-6-luna` (optional, default)
 - `/ping` returns `{ "status": "ready", "apiVersion": 2 }`.
 
 Then publish the static frontend using the repository's existing hosting workflow. No frontend compilation is required. If hosting the frontend elsewhere, configure `ALLOWED_ORIGINS` as comma-separated origins and update the `faithtalk-api` meta tag.
@@ -48,7 +48,7 @@ Opening the page makes one health request to wake the backend. Free Render servi
 - FaithTalk text streams as generated. Group messages appear as each complete structured reply arrives. No artificial typing delays.
 - Server-owned concise prompts; client system prompts are ignored.
 - Most recent 16 messages, up to 12,000 context characters; older details may be forgotten. Character counts are not exact token counts.
-- Minimal reasoning effort and a 1,600 completion-token ceiling, including reasoning tokens. Raising this ceiling can help if real responses frequently finish incomplete, at increased token cost.
+- `none` reasoning effort and a 1,600 completion-token ceiling. Raising this ceiling can help if real responses frequently finish incomplete, at increased token cost.
 - No additional paid summarization requests. No automatic model retries.
 - The token panel shows actual API usage for completed responses; interrupted/error responses can consume tokens that aren't shown.
 - Separate in-memory histories for each mode. Reload clears both. Stop, mode changes, and new conversations cancel the pending request; failed partial replies are not kept in context. If a streamed group reply hits its output limit, complete character messages are retained with a notice; unfinished text is discarded.

@@ -50,7 +50,7 @@ test('HTTP streaming uses one model call and forwards replies, usage, errors and
   assert.equal(calls, 1);
   assert.equal(events.filter(e => e.type === 'reply').length, 2);
   assert.equal(events.at(-1).usage.total_tokens, 50);
-  assert.equal(lastOptions.reasoning_effort, 'minimal');
+  assert.equal(lastOptions.reasoning_effort, 'none');
   assert.equal(lastOptions.max_completion_tokens, 1600);
   assert.equal(lastOptions.store, false);
   const faith = await post({ stream: true, messages: [{ role: 'user', content: 'Hi' }] });

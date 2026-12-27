@@ -30,7 +30,7 @@ function createApp(client) {
     const streaming = req.body.stream === true;
     const emit = event => { if (!res.destroyed) res.write(JSON.stringify(event) + '\n'); };
     try {
-      const options = { model: process.env.OPENAI_MODEL || 'gpt-5-nano', messages: request.messages, reasoning_effort: 'minimal', max_completion_tokens: 1600, store: false };
+      const options = { model: process.env.OPENAI_MODEL || 'gpt-6-luna', messages: request.messages, reasoning_effort: 'none', max_completion_tokens: 1600, store: false };
       if (request.mode === 'group') options.response_format = { type: 'json_schema', json_schema: { name: 'group_exchange', strict: true, schema: schemaFor(request.target) } };
       if (!streaming) {
         const result = await client.chat.completions.create(options, { signal: abort.signal });
